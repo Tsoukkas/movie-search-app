@@ -1,70 +1,83 @@
-# Getting Started with Create React App
+1. src/services/api.js
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Purpose: Central place to handle all API requests.
 
-## Available Scripts
+Why we created it:
 
-In the project directory, you can run:
+Keeps your API logic separate from your UI.
 
-### `npm start`
+Makes it easy to reuse API calls across multiple components.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Example: If tomorrow you change from TMDb to OMDb, you just update this file—your components don’t need to change.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+What it does:
 
-### `npm test`
+Defines functions like searchMovies(query) and getMovieDetails(id) that fetch data from the TMDb API.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Returns clean data that components can use directly.
 
-### `npm run build`
+2. src/components/
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+This folder contains reusable UI elements.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Files we suggested:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+SearchBar.jsx → Input field for typing movie queries.
 
-### `npm run eject`
+Why? Keeps the search input separate so you can style or reuse it easily.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+MovieCard.jsx → Shows a movie poster, title, rating, etc.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Why? Makes each movie result consistent and reusable.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Navbar.jsx → Optional top navigation for branding or links.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Why? Keeps the header separate from page content, easy to manage globally.
 
-## Learn More
+Key idea: Components = building blocks. Each block does one thing and can be reused.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+3. src/pages/
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+This folder contains entire screens/pages of your app.
 
-### Code Splitting
+Files we suggested:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+Home.jsx → Search input + list of movies.
 
-### Analyzing the Bundle Size
+MovieDetails.jsx → Detailed view for a selected movie.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+Why separate from components:
 
-### Making a Progressive Web App
+Pages are full views, often composed of multiple components.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+Helps keep routes organized when using React Router.
 
-### Advanced Configuration
+4. App.jsx
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+The root component that sets up routing.
 
-### Deployment
+Why? React Router needs a top-level component to define which pages show for which paths.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+5. main.jsx
 
-### `npm run build` fails to minify
+Entry point of the app.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Why? Tells React where in the HTML to render the app (<div id="root">) and wraps everything in <React.StrictMode>.
+
+6. index.css
+
+Global styles for your app.
+
+Why? Keeps your CSS centralized and separate from component logic.
+
+Summary Concept
+
+Services → Handle external data (API).
+
+Components → Small reusable UI pieces.
+
+Pages → Full views/screens built from components.
+
+App.jsx / main.jsx → Set up routing and bootstraps the app.
+
+CSS → Styling for the whole app.
